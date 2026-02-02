@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews - FixFast Auto Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9fafb;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            fill: #dc2626;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #4c7cf5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .rating-summary {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            height: fit-content;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .rating-summary h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .overall-rating {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .rating-number {
+            font-size: 3rem;
+            color: #4c7cf5;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stars {
+            font-size: 1.5rem;
+            color: #fbbf24;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .rating-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .rating-label {
+            width: 50px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .rating-progress {
+            flex: 1;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .rating-fill {
+            height: 100%;
+            background: #4c7cf5;
+            border-radius: 4px;
+        }
+
+        .rating-percentage {
+            width: 50px;
+            text-align: right;
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .reviews-list {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .review-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .review-tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: #666;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            margin-bottom: -2px;
+        }
+
+        .review-tab.active {
+            color: #4c7cf5;
+            border-bottom-color: #4c7cf5;
+        }
+
+        .review-tab:hover:not(.active) {
+            color: #1a1a1a;
+        }
+
+        .review-card {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .review-card:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #4c7cf5;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .review-meta {
+            flex: 1;
+        }
+
+        .review-name {
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.25rem;
+        }
+
+        .review-info {
+            font-size: 0.85rem;
+            color: #666;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .review-stars {
+            color: #fbbf24;
+            font-size: 0.95rem;
+        }
+
+        .review-service {
+            background: #f0f4ff;
+            color: #4c7cf5;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .review-text {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .review-helpful {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .helpful-btn {
+            background: none;
+            border: 1px solid #d1d5db;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .helpful-btn:hover {
+            border-color: #4c7cf5;
+            color: #4c7cf5;
+        }
+
+        .submit-review {
+            background: #f0f4ff;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .submit-review h3 {
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .submit-review p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-submit-review {
+            background: #4c7cf5;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit-review:hover {
+            background: #3b62c4;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e5e7eb;
+            border-radius: 50%;
+            border-top-color: #4c7cf5;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .pagination button {
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pagination button:hover {
+            border-color: #4c7cf5;
+            color: #4c7cf5;
+        }
+
+        .pagination button.active {
+            background: #4c7cf5;
+            color: white;
+            border-color: #4c7cf5;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4c7cf5;
+        }
+
+        .contact-item {
+            margin-bottom: 1rem;
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        .contact-item strong {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            color: #666;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #4c7cf5;
+        }
+
+        @media (max-width: 768px) {
+            .reviews-container {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .review-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .rating-summary {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .overall-rating {
+                grid-column: 1 / -1;
+                padding-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <div class="logo">
+                <img src="logo.jpg" alt="FixFast Logo" class="logo-icon">
+                <span>FixFast</span>
+            </div>
+
+            </a>
+            <ul>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Customer Reviews</h1>
+            <p>See what our satisfied customers have to say about FixFast Auto Service</p>
+        </div>
+
+        <div class="reviews-container">
+            <div class="rating-summary">
+                <h2>Overall Rating</h2>
+                <div class="overall-rating">
+                    <div class="rating-number" id="avgRating">4.8</div>
+                    <div class="stars" id="overallStars">★★★★★</div>
+                    <div class="rating-count" id="reviewCount">9 verified reviews</div>
+                </div>
+
+                <div id="ratingBreakdown"></div>
+            </div>
+
+            <div class="reviews-list">
+                <div class="submit-review">
+                    <h3>Share Your Experience</h3>
+                    <p>Have you used our services? Tell us about your experience and help other customers make the right choice.</p>
+                    <button class="btn-submit-review" onclick="scrollToForm()">Write a Review</button>
+                </div>
+
+                <div id="reviewsContent">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading reviews...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Submission Form -->
+        <div style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+            <h2 id="reviewFormTitle">Submit Your Review</h2>
+            <form id="reviewForm">
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="reviewerName" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Your Name *</label>
+                    <input type="text" id="reviewerName" name="name" required style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;">
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="reviewerEmail" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Your Email *</label>
+                    <input type="email" id="reviewerEmail" name="email" required style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;">
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="reviewService" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Service Received</label>
+                    <select id="reviewService" name="service_type" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;">
+                        <option value="">Select service...</option>
+                        <option value="Oil Change & Fluids">Oil Change & Fluids</option>
+                        <option value="Brake Service">Brake Service</option>
+                        <option value="Battery & Electrical">Battery & Electrical</option>
+                        <option value="Tire Services">Tire Services</option>
+                        <option value="Engine Diagnostics">Engine Diagnostics</option>
+                        <option value="General Repairs">General Repairs</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Rating *</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="radio" id="star5" name="rating" value="5" required style="display: none;">
+                        <label for="star5" style="font-size: 2rem; cursor: pointer; transition: color 0.2s; color: #d1d5db;">★</label>
+
+                        <input type="radio" id="star4" name="rating" value="4" style="display: none;">
+                        <label for="star4" style="font-size: 2rem; cursor: pointer; transition: color 0.2s; color: #d1d5db;">★</label>
+
+                        <input type="radio" id="star3" name="rating" value="3" style="display: none;">
+                        <label for="star3" style="font-size: 2rem; cursor: pointer; transition: color 0.2s; color: #d1d5db;">★</label>
+
+                        <input type="radio" id="star2" name="rating" value="2" style="display: none;">
+                        <label for="star2" style="font-size: 2rem; cursor: pointer; transition: color 0.2s; color: #d1d5db;">★</label>
+
+                        <input type="radio" id="star1" name="rating" value="1" style="display: none;">
+                        <label for="star1" style="font-size: 2rem; cursor: pointer; transition: color 0.2s; color: #d1d5db;">★</label>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="reviewText" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Your Review *</label>
+                    <textarea id="reviewText" name="review_text" required placeholder="Share your experience with FixFast..." style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; min-height: 150px;"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit-review" style="width: 100%; padding: 1rem;">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="booking.html">Book Service</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="index.html#services">Oil Changes</a></li>
+                    <li><a href="index.html#services">Brake Service</a></li>
+                    <li><a href="index.html#services">Diagnostics</a></li>
+                    <li><a href="index.html#services">Tire Services</a></li>
+                    <li><a href="index.html#services">Battery Service</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Get In Touch</h3>
+                <div class="contact-item">
+                    <strong>Main Street</strong><br>
+                    Badulla
+                </div>
+                <div class="contact-item">
+                    <strong>(+94)721234567</strong>
+                </div>
+                <div class="contact-item">
+                    <strong>info@fixfast.com</strong>
+                </div>
+                <div class="contact-item">
+                    <strong>Mon-Fri: 8AM-6PM</strong><br>
+                    Sat: 9AM-4PM
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span class="current-year">2024</span> FixFast. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="faqs.html">FAQs</a>
+                <a href="booking.html">Contact</a>
+                <a href="reviews.html">Reviews</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample review data (would come from server in production)
+        const sampleReviews = [
+            {
+                id: 1,
+                name: "Dasun Sankalpa",
+                rating: 5,
+                service_type: "Oil Change & Fluids",
+                review_text: "Excellent service! They were quick, professional, and thorough. My oil change was done in 30 minutes and they even checked all my fluids. Highly recommend FixFast!",
+                date: "5 days ago"
+            },
+            {
+                id: 2,
+                name: "Lasitha Dissanayake",
+                rating: 5,
+                service_type: "Brake Service",
+                review_text: "I was worried about my brakes and they took great care of me. Explained everything clearly, showed me what needed to be done, and the price was fair. My car stops perfectly now!",
+                date: "10 days ago"
+            },
+            {
+                id: 3,
+                name: "Abhishekya Dissanayake",
+                rating: 4,
+                service_type: "Engine Diagnostics",
+                review_text: "Great diagnostic service. They found the issue quickly and explained it in terms I could understand. The repair was done the same day at a reasonable price.",
+                date: "15 days ago"
+            },
+            {
+                id: 4,
+                name: "Vimansa Charuni",
+                rating: 5,
+                service_type: "Battery & Electrical",
+                review_text: "My car wouldn't start and they got me in right away. New battery installed quickly and they tested the whole electrical system. Excellent customer service!",
+                date: "20 days ago"
+            },
+            {
+                id: 5,
+                name: "Janitha Sri Kalhara",
+                rating: 5,
+                service_type: "Tire Services",
+                review_text: "Best tire service in town! They rotated and balanced my tires, and even caught a nail that was slowly leaking. Saved me from a potential blowout!",
+                date: "25 days ago"
+            },
+            {
+                id: 6,
+                name: "Kasun Ranmal",
+                rating: 5,
+                service_type: "Oil Change & Fluids",
+                review_text: "Always professional and efficient. I've been coming here for years and they never disappoint. Fair prices and honest service.",
+                date: "30 days ago"
+            },
+            {
+                id: 7,
+                name: "Chamal Dilshan",
+                rating: 4,
+                service_type: "General Repairs",
+                review_text: "Fixed my exhaust system quickly. Good communication throughout the process and the price was exactly as quoted. Will definitely return.",
+                date: "35 days ago"
+            },
+            {
+                id: 8,
+                name: "Lasitha Chathuranga",
+                rating: 5,
+                service_type: "Brake Service",
+                review_text: "Outstanding service! My brakes were squeaking badly and they replaced the pads and resurfaced the rotors. Rides like new now. Thank you FixFast!",
+                date: "40 days ago"
+            },
+            {
+                id: 9,
+                name: "Dasun Pathirana",
+                rating: 5,
+                service_type: "Engine Diagnostics",
+                review_text: "Check engine light was on and they diagnosed it quickly. Turned out to be a minor sensor issue. Appreciated their honesty - could have easily overcharged me.",
+                date: "45 days ago"
+            }
+        ];
+
+        function getStarRating(rating) {
+            return '★'.repeat(rating) + '☆'.repeat(5 - rating);
+        }
+
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').toUpperCase();
+        }
+
+        function calculateStats(reviews) {
+            const total = reviews.length;
+            const avgRating = (reviews.reduce((sum, r) => sum + r.rating, 0) / total).toFixed(1);
+            
+            const breakdown = {};
+            for (let i = 5; i >= 1; i--) {
+                const count = reviews.filter(r => r.rating === i).length;
+                breakdown[i] = {
+                    count,
+                    percentage: ((count / total) * 100).toFixed(1)
+                };
+            }
+            
+            return { avgRating, breakdown, total };
+        }
+
+        function renderRatingBars() {
+            const stats = calculateStats(sampleReviews);
+            const container = document.getElementById('ratingBreakdown');
+            
+            let html = '';
+            for (let i = 5; i >= 1; i--) {
+                const bar = stats.breakdown[i];
+                html += `
+                    <div class="rating-bar">
+                        <div class="rating-label">${i} ★</div>
+                        <div class="rating-progress">
+                            <div class="rating-fill" style="width: ${bar.percentage}%"></div>
+                        </div>
+                        <div class="rating-percentage">${bar.percentage}%</div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        function renderReviews() {
+            const container = document.getElementById('reviewsContent');
+            let html = '';
+            
+            sampleReviews.forEach(review => {
+                html += `
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-avatar">${getInitials(review.name)}</div>
+                            <div class="review-meta">
+                                <div class="review-name">${review.name}</div>
+                                <div class="review-info">
+                                    <span class="review-stars">${getStarRating(review.rating)}</span>
+                                    <span class="review-service">${review.service_type}</span>
+                                    <span>${review.date}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-text">${review.review_text}</div>
+                        <div class="review-helpful">
+                            <button class="helpful-btn">👍 Helpful</button>
+                            <button class="helpful-btn">👎 Not Helpful</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function scrollToForm() {
+            document.getElementById('reviewFormTitle').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('reviewerName').focus();
+        }
+
+        // Update star ratings on hover
+        const starLabels = document.querySelectorAll('label[for^="star"]');
+        const starInputs = document.querySelectorAll('input[name="rating"]');
+        
+        starLabels.forEach((label, index) => {
+            label.addEventListener('mouseenter', () => {
+                starLabels.forEach((l, i) => {
+                    l.style.color = i <= index ? '#fbbf24' : '#d1d5db';
+                });
+            });
+        });
+
+        document.getElementById('reviewForm').addEventListener('mouseout', () => {
+            const selected = document.querySelector('input[name="rating"]:checked');
+            starLabels.forEach((l, i) => {
+                l.style.color = selected && i < selected.value ? '#fbbf24' : '#d1d5db';
+            });
+        });
+
+        // Handle review submission
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('reviewerName').value,
+                email: document.getElementById('reviewerEmail').value,
+                service_type: document.getElementById('reviewService').value,
+                rating: document.querySelector('input[name="rating"]:checked').value,
+                review_text: document.getElementById('reviewText').value
+            };
+            
+            // Show success message
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-success';
+            alertDiv.style.cssText = 'padding: 1rem; margin-bottom: 1rem; border-radius: 6px; background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7;';
+            alertDiv.innerHTML = '<strong>Thank you!</strong> Your review has been submitted and will appear after moderation.';
+            this.parentElement.insertBefore(alertDiv, this);
+            
+            // Reset form
+            this.reset();
+            
+            // Remove alert after 5 seconds
+            setTimeout(() => {
+                alertDiv.style.transition = 'opacity 0.5s';
+                alertDiv.style.opacity = '0';
+                setTimeout(() => alertDiv.remove(), 500);
+            }, 5000);
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRatingBars();
+            renderReviews();
+            
+            // Update footer year
+            document.querySelectorAll('.current-year').forEach(el => {
+                el.textContent = new Date().getFullYear();
+            });
+        });
+    </script>
+</body>
+</html>

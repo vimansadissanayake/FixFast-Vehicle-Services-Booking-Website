@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Service - FixFast Auto Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9fafb;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            fill: #dc2626;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #4c7cf5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .booking-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4c7cf5;
+            box-shadow: 0 0 0 3px rgba(76, 124, 245, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-hint {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+        .error-message {
+            color: #dc2626;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: #dc2626;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .form-group.success input,
+        .form-group.success select,
+        .form-group.success textarea {
+            border-color: #10b981;
+        }
+
+        .btn-submit {
+            background: #4c7cf5;
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background: #3b62c4;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .alert {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            animation: slideIn 0.3s ease-in;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #4c7cf5;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+        }
+
+        .info-box h3 {
+            margin-bottom: 0.5rem;
+            color: #4c7cf5;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box li {
+            padding: 0.25rem 0;
+            color: #666;
+        }
+
+        .info-box li:before {
+            content: "✓ ";
+            color: #4c7cf5;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4c7cf5;
+        }
+
+        .contact-item {
+            margin-bottom: 1rem;
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        .contact-item strong {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            color: #666;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #4c7cf5;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .booking-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+               <div class="logo">
+                <img src="logo.jpg" alt="FixFast Logo" class="logo-icon">
+                <span>FixFast</span>
+            </div>
+
+            </a>
+            <ul>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="booking.html" class="active">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Book Your Service</h1>
+            <p>Schedule your appointment today. It only takes a minute!</p>
+        </div>
+
+        <div class="booking-section">
+            <div class="info-box">
+                <h3>Our Booking Promise</h3>
+                <ul>
+                    <li>Same-day service available for most repairs</li>
+                    <li>Free multi-point vehicle inspection</li>
+                    <li>Transparent pricing with no hidden fees</li>
+                    <li>12-month/12,000-mile warranty on all work</li>
+                </ul>
+            </div>
+
+            <form id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                        <span class="error-message">Please enter your full name</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-message">Please enter a valid email address</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+                        <span class="error-message">Please enter a valid phone number</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="preferred_date">Preferred Date *</label>
+                        <input type="date" id="preferred_date" name="preferred_date" required>
+                        <span class="error-message">Please select a date</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="preferred_time">Preferred Time *</label>
+                        <select id="preferred_time" name="preferred_time" required>
+                            <option value="">Select a time...</option>
+                            <option value="8:00 AM">8:00 AM - 9:00 AM</option>
+                            <option value="9:00 AM">9:00 AM - 10:00 AM</option>
+                            <option value="10:00 AM">10:00 AM - 11:00 AM</option>
+                            <option value="11:00 AM">11:00 AM - 12:00 PM</option>
+                            <option value="1:00 PM">1:00 PM - 2:00 PM</option>
+                            <option value="2:00 PM">2:00 PM - 3:00 PM</option>
+                            <option value="3:00 PM">3:00 PM - 4:00 PM</option>
+                            <option value="4:00 PM">4:00 PM - 5:00 PM</option>
+                            <option value="5:00 PM">5:00 PM - 6:00 PM</option>
+                        </select>
+                        <span class="error-message">Please select a time</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="service_type">Service Type *</label>
+                        <select id="service_type" name="service_type" required>
+                            <option value="">Select a service...</option>
+                            <option value="Oil Changes & Fluids">Oil Changes & Fluids</option>
+                            <option value="Brake Service">Brake Service</option>
+                            <option value="Battery & Electrical">Battery & Electrical</option>
+                            <option value="Tire Services">Tire Services</option>
+                            <option value="Engine Diagnostics">Engine Diagnostics</option>
+                            <option value="General Repairs">General Repairs</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <span class="error-message">Please select a service type</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Vehicle Information</label>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehicle_year">Year *</label>
+                        <input type="number" id="vehicle_year" name="vehicle_year" min="1900" max="2099" required>
+                        <span class="error-message">Please enter a valid year</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle_make">Make *</label>
+                        <input type="text" id="vehicle_make" name="vehicle_make" placeholder="e.g., Toyota" required>
+                        <span class="error-message">Please enter the vehicle make</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehicle_model">Model *</label>
+                        <input type="text" id="vehicle_model" name="vehicle_model" placeholder="e.g., Camry" required>
+                        <span class="error-message">Please enter the vehicle model</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Additional Message</label>
+                    <textarea id="message" name="message" placeholder="Tell us about any specific concerns or issues..."></textarea>
+                    <span class="form-hint">Optional: Let us know about specific issues or concerns</span>
+                </div>
+
+                <button type="submit" class="btn-submit">Book Your Service</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="booking.html">Book Service</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="index.html#services">Oil Changes</a></li>
+                    <li><a href="index.html#services">Brake Service</a></li>
+                    <li><a href="index.html#services">Diagnostics</a></li>
+                    <li><a href="index.html#services">Tire Services</a></li>
+                    <li><a href="index.html#services">Battery Service</a></li>
+                </ul>
+            </div>
+<div class="footer-section">
+                <h3>Get In Touch</h3>
+                <div class="contact-item">
+                    <strong>Main Street</strong><br>
+                    Badulla
+                </div>
+                <div class="contact-item">
+                    <strong>(+94)721234567</strong>
+                </div>
+                <div class="contact-item">
+                    <strong>info@fixfast.com</strong>
+                </div>
+                <div class="contact-item">
+                    <strong>Mon-Fri: 8AM-6PM</strong><br>
+                    Sat: 9AM-4PM
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span class="current-year">2024</span> FixFast. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="faqs.html">FAQs</a>
+                <a href="booking.html">Contact</a>
+                <a href="reviews.html">Reviews</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const form = document.getElementById('bookingForm');
+
+        // Validate email format
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // Validate phone format
+        function isValidPhone(phone) {
+            return /^[\d\s\-\+\(\)]{10,}$/.test(phone);
+        }
+
+        // Mark field as valid
+        function markValid(field) {
+            field.parentElement.classList.remove('error');
+            field.parentElement.classList.add('success');
+        }
+
+        // Mark field as invalid
+        function markInvalid(field) {
+            field.parentElement.classList.remove('success');
+            field.parentElement.classList.add('error');
+        }
+
+        // Validate individual fields
+        document.getElementById('name').addEventListener('blur', function() {
+            if (this.value.trim()) {
+                markValid(this);
+            }
+        });
+
+        document.getElementById('email').addEventListener('blur', function() {
+            if (isValidEmail(this.value)) {
+                markValid(this);
+            }
+        });
+
+        document.getElementById('phone').addEventListener('blur', function() {
+            if (isValidPhone(this.value)) {
+                markValid(this);
+            }
+        });
+
+        // Format phone number input
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value.length <= 3) {
+                    value = `(${value}`;
+                } else if (value.length <= 6) {
+                    value = `(${value.slice(0, 3)}) ${value.slice(3)}`;
+                } else {
+                    value = `(${value.slice(0, 3)}) ${value.slice(3, 6)}-${value.slice(6, 10)}`;
+                }
+            }
+            e.target.value = value;
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('preferred_date').min = today;
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validate all fields
+            let isValid = true;
+            const fields = {
+                name: document.getElementById('name'),
+                email: document.getElementById('email'),
+                phone: document.getElementById('phone'),
+                preferred_date: document.getElementById('preferred_date'),
+                preferred_time: document.getElementById('preferred_time'),
+                service_type: document.getElementById('service_type'),
+                vehicle_year: document.getElementById('vehicle_year'),
+                vehicle_make: document.getElementById('vehicle_make'),
+                vehicle_model: document.getElementById('vehicle_model')
+            };
+
+            // Check required fields
+            for (let key in fields) {
+                if (!fields[key].value.trim()) {
+                    markInvalid(fields[key]);
+                    isValid = false;
+                }
+            }
+
+            // Validate email
+            if (fields.email.value && !isValidEmail(fields.email.value)) {
+                markInvalid(fields.email);
+                isValid = false;
+            }
+
+            // Validate phone
+            if (fields.phone.value && !isValidPhone(fields.phone.value)) {
+                markInvalid(fields.phone);
+                isValid = false;
+            }
+
+            // Validate year
+            const year = parseInt(fields.vehicle_year.value);
+            if (isNaN(year) || year < 1900 || year > 2099) {
+                markInvalid(fields.vehicle_year);
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Show success message
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-success';
+                alertDiv.innerHTML = '<strong>Success!</strong> Your booking request has been submitted. We will contact you within 2 hours to confirm your appointment.';
+                form.parentElement.insertBefore(alertDiv, form);
+
+                // Reset form
+                form.reset();
+
+                // Remove alert after 5 seconds
+                setTimeout(() => {
+                    alertDiv.style.transition = 'opacity 0.5s';
+                    alertDiv.style.opacity = '0';
+                    setTimeout(() => alertDiv.remove(), 500);
+                }, 5000);
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Update year in footer
+        document.querySelectorAll('.current-year').forEach(el => {
+            el.textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>

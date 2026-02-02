@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixFast - Expert Vehicle Service Without the Wait</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            fill: #dc2626;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #4c7cf5;
+        }
+
+        .cta-button {
+            background: #4c7cf5;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            background: #3b62c4;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
+            padding: 4rem 2rem;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 .highlight {
+            color: #4c7cf5;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #86efac;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .feature-text h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-text p {
+            font-size: 0.9rem;
+            color: #777;
+            margin: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            background: #4c7cf5;
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: #3b62c4;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #4c7cf5;
+            padding: 0.875rem 2rem;
+            border: 2px solid #4c7cf5;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: #4c7cf5;
+            color: white;
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .badge-icon {
+            font-size: 1.5rem;
+        }
+
+        .badge-text h4 {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #1a1a1a;
+        }
+
+        .badge-text p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .hero-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 1rem;
+        }
+
+        .services {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-link {
+            color: #4c7cf5;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .service-link:hover {
+            color: #3b62c4;
+        }
+
+        .view-all {
+            text-align: center;
+        }
+
+        .why-choose {
+            background: #f9fafb;
+            padding: 4rem 2rem;
+        }
+
+        .why-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            margin: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #4c7cf5;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: #666;
+            margin: 0;
+        }
+
+        .about-cta {
+            text-align: center;
+        }
+
+        .btn-white {
+            background: white;
+            color: #4c7cf5;
+            padding: 0.875rem 2rem;
+            border: 2px solid #4c7cf5;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-white:hover {
+            background: #4c7cf5;
+            color: white;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-about p {
+            color: #aaa;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-link:hover {
+            background: #4c7cf5;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #4c7cf5;
+        }
+
+        .contact-item {
+            margin-bottom: 1rem;
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        .contact-item strong {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            color: #666;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #4c7cf5;
+        }
+
+        .alert {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            animation: slideIn 0.3s ease-in;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-features {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="logo.jpg" alt="FixFast Logo" class="logo-icon">
+                <span>FixFast</span>
+            </div>
+
+            <ul>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#whyus">Why Us</a></li>
+                <li><a href="index.html#sfaqs">FAQs</a></li>
+                <li><a href="index.html#reviews">Reviews</a></li>
+                <li><a href="booking.html" class="cta-button">Book Now</a></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Expert Vehicle Service <span class="highlight">Without the Wait</span></h1>
+                <p>Fast, reliable, and honest auto repair with ASE-certified technicians. Same-day service on most repairs.</p>
+
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <h3>Fast Turnaround</h3>
+                            <p>Same-day service available</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <h3>Transparent Pricing</h3>
+                            <p>No hidden fees, ever</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <h3>ASE Certified</h3>
+                            <p>Professionally trained</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <h3>Warranty Backed</h3>
+                            <p>12-month guarantee</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="booking.html" class="btn-primary">Book Your Service Now</a>
+                    <a href="services.html" class="btn-secondary">View All Services</a>
+                </div>
+
+                <div class="hero-note">
+                    Free diagnostic with any repair · No appointment fees
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="main.jpg" alt="Mechanic working on vehicle">
+                <div class="experience-badge">
+                    <div class="badge-icon">⭐</div>
+                    <div class="badge-text">
+                        <h4>15+ Years</h4>
+                        <p>Expert Service</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="section-header">
+            <h2>Complete Vehicle Care Solutions</h2>
+            <p>From routine maintenance to complex repairs, we've got you covered</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon" style="background: #dbeafe; color: #2563eb;">
+                    <div class="feature-card-icon">✓</div>
+                </div>
+                <h3>Oil Changes & Fluids</h3>
+                <p>Keep your engine running smoothly with regular oil changes and fluid top-ups.</p>
+                <a href="#" class="service-link">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon" style="background: #fee2e2; color: #dc2626;">
+                   <div class="feature-card-icon">✓</div>
+                </div>
+                <h3>Brake Service</h3>
+                <p>Complete brake inspection, pad replacement, and rotor resurfacing.</p>
+                <a href="#" class="service-link">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon" style="background: #fef3c7; color: #d97706;">
+                    <div class="feature-card-icon">✓</div>
+                </div>
+                <h3>Battery & Electrical</h3>
+                <p>Battery testing, replacement, and electrical system diagnostics.</p>
+                <a href="#" class="service-link">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon" style="background: #d1fae5; color: #059669;">
+                    <div class="feature-card-icon">✓</div>
+                </div>
+                <h3>Engine Diagnostics</h3>
+                <p>Advanced computer diagnostics to identify and resolve issues.</p>
+                <a href="#" class="service-link">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon" style="background: #dbeafe; color: #2563eb;">
+                    <div class="feature-card-icon">✓</div>
+                </div>
+                <h3>General Repairs</h3>
+                <p>Suspension, exhaust, cooling systems, and more.</p>
+                <a href="#" class="service-link">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon" style="background: #e9d5ff; color: #7c3aed;">
+                  <div class="feature-card-icon">✓</div>
+                </div>
+                <h3>Tire Services</h3>
+                <p>Tire rotation, balancing, alignment, and replacement services.</p>
+                <a href="#" class="service-link">Learn More →</a>
+            </div>
+        </div>
+
+        <div class="view-all">
+            <a href="#" class="btn-primary">View All Services</a>
+        </div>
+    </section>
+
+    <section id="why-choose" class="why-choose">
+        <div class="why-container">
+            <div class="section-header">
+                <h2>Why Choose FixFast?</h2>
+                <p>We combine expertise, speed, and transparency</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-card-icon">⚡</div>
+                    <h3>Fast Turnaround</h3>
+                    <p>Most services completed the same day</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">✓</div>
+                    <h3>ASE Certified</h3>
+                    <p>Professionally trained technicians</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">🛡️</div>
+                    <h3>12-Month Warranty</h3>
+                    <p>All repairs backed by warranty</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">💰</div>
+                    <h3>Fair Pricing</h3>
+                    <p>Transparent quotes, no surprises</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>15+</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5,000+</h3>
+                    <p>Vehicles Serviced</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>Customer Satisfaction</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24hr</h3>
+                    <p>Average Turnaround</p>
+                </div>
+            </div>
+
+            <div class="about-cta">
+                <a href="#" class="btn-white">Learn More About Us</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+               <div class="logo">
+            <i class="fa-solid fa-screwdriver-wrench logo-icon"></i>
+            <span>FixFast</span>
+        </div>
+
+                <p>Professional vehicle service and repair you can trust.</p>
+                <div class="social-links">
+                    <a href="facebook.html" class="social-link" title="Facebook">f</a>
+                    <a href="twitter.html" class="social-link" title="Twitter">𝕏</a>
+                    <a href="linkdln.html" class="social-link" title="LinkedIn">in</a>
+                    <a href="instragram.html" class="social-link" title="Instagram">📷</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="index.html#services">Oil Changes</a></li>
+                    <li><a href="index.html#services">Brake Service</a></li>
+                    <li><a href="index.html#services">Diagnostics</a></li>
+                    <li><a href="index.html#services">Tire Services</a></li>
+                    <li><a href="index.html#services">Battery Service</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Get In Touch</h3>
+                <div class="contact-item">
+                    <strong>Main Street</strong><br>
+                    Badulla
+                </div>
+                <div class="contact-item">
+                    <strong>(+94)721234567</strong>
+                </div>
+                <div class="contact-item">
+                    <strong>info@fixfast.com</strong>
+                </div>
+                <div class="contact-item">
+                    <strong>Mon-Fri: 8AM-6PM</strong><br>
+                    Sat: 9AM-4PM
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span class="current-year">2024</span> FixFast. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="faqs.html">FAQs</a>
+                <a href="booking.html">Contact</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="booking.html">Book Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+
+        if (mobileMenuBtn && navMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                mobileMenuBtn.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+            });
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Update year in footer
+        document.querySelectorAll('.current-year').forEach(el => {
+            el.textContent = new Date().getFullYear();
+        });
+
+        // Auto-hide alerts after 5 seconds
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.style.transition = 'opacity 0.5s';
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 500);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>
